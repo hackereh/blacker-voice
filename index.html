@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Blacker Voice Assistant</title>
+  <style>
+    body {
+      background: black;
+      color: #00ffcc;
+      font-family: monospace;
+      padding: 20px;
+    }
+    button {
+      padding: 15px;
+      width: 100%;
+      background: #111;
+      color: #00ffcc;
+      border: 1px solid #00ffcc;
+      font-size: 16px;
+    }
+    #log {
+      margin-top: 15px;
+      height: 300px;
+      overflow-y: auto;
+      border: 1px solid #00ffcc;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🎤 BLACKER VOICE ASSISTANT</h2>
+
+<button onclick="start()">START LISTENING</button>
+
+<div id="log"></div>
+
+<script>
+const log = document.getElementById("log");
+
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (!SpeechRecognition) {
+  log.innerHTML = "❌ Voice not supported on this browser";
+}
+
+const rec = new SpeechRecognition();
+rec.lang = "en-IN";
+rec.continuous = true;
+
+function speak(text) {
+  const u = new SpeechSynthesisUtterance(text);
+  speechSynthesis.speak(u);
+}
+
+rec.onresult = (e) => {
+  const text = e.results[e.results.length - 1][0].transcript;
+  log.innerHTML += "<b>You:</b> " + text + "<br>";
+  reply(text);
+};
+
+rec.onerror = (e) => {
+  log.innerHTML += "⚠️ Error: " + e.error + "<br>";
+};
+
+function start() {
+  rec.start();
+  speak("I am listening");
+}
+
+function reply(text) {
+  text = text.toLowerCase();
+  let ans = "I did not understand";
+
+  if (text.includes("hello")) ans = "Hello. I am Blacker.";
+  if (text.includes("enzyme")) ans = "An enzyme is a biological catalyst.";
+  if (text.includes("exit")) ans = "Goodbye.";
+
+  log.innerHTML += "<b>Blacker:</b> " + ans + "<br>";
+  speak(ans);
+}
+</script>
+
+</body>
+</html>
